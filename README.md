@@ -37,43 +37,15 @@ To do this, please open an ew terminal and execute the following steps
 sudo apt install --yes gpg wget 
 ```
 
-2. Add the signing key of the kitware cmake repository
+2. Install cmake 3.23.5 by running the script:
 
 ```bash
-wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | gpg --dearmor - | sudo tee /usr/share/keyrings/kitware-archive-keyring.gpg >/dev/null
+wget https://raw.githubusercontent.com/ProVANT-Project/ProVANT_Simulator/refs/heads/main/install-cmake.sh
+sudo chmod +x install-cmake.sh
+./install-cmake.sh
 ```
 
-3. Add the repository to apt sources
-
-```bash
-echo 'deb [signed-by=/usr/share/keyrings/kitware-archive-keyring.gpg] https://apt.kitware.com/ubuntu/ focal main' | sudo tee /etc/apt/sources.list.d/kitware.list >/dev/null
-```
-
-4. Update the apt package database
-
-```bash
-sudo apt update
-```
-
-5. Remove the signing key used to install the repository, as it is no longer needed
-
-```bash
-sudo rm /usr/share/keyrings/kitware-archive-keyring.gpg
-```
-
-6. Install kitware keyring, to ensure you are able to update cmake when future versions are released
-
-```bash
-sudo apt install --yes kitware-archive-keyring
-```
-
-7. Update cmake
-
-```bash
-sudo apt install cmake
-```
-
-8. Verify that you have an updated version, by running the following command
+3. Verify that you have the right version, by running the following command
 
 ```bash
 cmake --version
@@ -82,10 +54,10 @@ cmake --version
 The output of the above command should be something like:
 
 ```
-cmake version 3.23.1
+cmake version 3.23.5
 ```
 
-A version of CMake newer than 3.21 is required to compile the simulator.
+A version of CMake newer than 3.21 and older than 4.0 is required to compile the simulator.
 
 ### Install Qt
 
@@ -247,7 +219,7 @@ cd $HOME/catkin_ws/src
 2. Clone the ProVANT Simulator git repository
 
 ```bash
-git clone https://github.com/Guiraffo/ProVANT-Simulator.git
+git clone https://github.com/ProVANT-Project/ProVANT_Simulator.git
 ```
 
 ### Install Conan
@@ -265,7 +237,7 @@ sudo apt install --yes python3-pip
 2. Install conan
 
 ```bash
-sudo pip3 install --upgrade conan
+sudo pip3 install conan==1.60.2
 ```
 
 3. Execute the following command to check that conan was installed
@@ -277,7 +249,7 @@ conan --version
 The output of this command should be similar to
 
 ```bash
-Conan version 1.47.0
+Conan version 1.60.2
 ```
 
 ### Add the ProVANT Simulator Environment Variables
@@ -294,13 +266,13 @@ Go to the end of this file, and paste the following lines:
 
 ```bash
 # ProVANT Simulator Environment Variables
-export TILT_PROJECT=$HOME/catkin_ws/src/ProVANT-Simulator/
+export TILT_PROJECT=$HOME/catkin_ws/src/ProVANT_Simulator/
 export PROVANT_ROS=$HOME/catkin_ws/src/
 export DIR_ROS=$HOME/catkin_ws/
 export TILT_STRATEGIES=$HOME/catkin_ws/devel/lib/
-export TILT_MATLAB=$HOME/catkin_ws/src/ProVANT-Simulator/source/Structure/Matlab/
-export PROVANT_DATABASE=$HOME/catkin_ws/src/ProVANT-Simulator/source/Database/
-export GAZEBO_MODEL_PATH=$HOME/catkin_ws/src/ProVANT-Simulator/source/Database/models/
+export TILT_MATLAB=$HOME/catkin_ws/src/ProVANT_Simulator/source/Structure/Matlab/
+export PROVANT_DATABASE=$HOME/catkin_ws/src/ProVANT_Simulator/source/Database/
+export GAZEBO_MODEL_PATH=$HOME/catkin_ws/src/ProVANT_Simulator/source/Database/models/
 ```
 
 Save the file in gedit, and close your terminal.
@@ -332,7 +304,7 @@ To compile and install the GUI, please open a terminal and execute the following
 1. Open the ProVANT Simulator source folder
 
 ```bash
-cd $HOME/catkin_ws/src/ProVANT-Simulator/source
+cd $HOME/catkin_ws/src/ProVANT_Simulator/source
 ```
 
 2. Create a build folder for the GUI
@@ -362,7 +334,7 @@ make
 6. Install the GUI
 
 ```bash
-sudo ln -sf $HOME/catkin_ws/src/ProVANT-Simulator/source/build/GUI /usr/local/bin/provant_gui
+sudo ln -sf $HOME/catkin_ws/src/ProVANT_Simulator/source/build/GUI /usr/local/bin/provant_gui
 ```
 
 7. Check that the GUI is opening correctly
